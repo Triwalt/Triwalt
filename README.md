@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=3000&pause=1200&color=2F81F7&center=true&vCenter=true&width=560&lines=Embedded+Lead+%40+SlashVibe;Firmware+%C2%B7+on-device+UI+%C2%B7+device%E2%80%93host+links;Bringing+AI+models+onto+NPUs;SEIT%2C+Sun+Yat-sen+University" alt="Typing intro" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=3000&pause=1200&color=2F81F7&center=true&vCenter=true&width=560&lines=Embedded+Lead+%40+SlashVibe;SlashVibe+Screen+SDK+is+open+source;Firmware+%C2%B7+on-device+UI+%C2%B7+device%E2%80%93host+links;Bringing+AI+models+onto+NPUs;SEIT%2C+Sun+Yat-sen+University" alt="Typing intro" />
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@ I build embedded systems where firmware, displays and on-device AI meet — MCU 
 <details>
 <summary><b>中文简介</b></summary>
 <br>
-SlashVibe 嵌入式负责人（Embedded Lead），就读于中山大学电子与信息工程学院（SEIT）。关注嵌入式固件、屏幕交互与端侧 AI：一端是 MCU 驱动和 LVGL 界面，另一端是 NPU 模型部署，以及与硬件通信的主机端软件。
+SlashVibe 嵌入式负责人（Embedded Lead），就读于中山大学电子与信息工程学院（SEIT）。关注嵌入式固件、屏幕交互与端侧 AI：一端是 MCU 驱动和 LVGL 界面，另一端是 NPU 模型部署，以及与硬件通信的主机端软件。SlashVibe 的屏幕固件 SDK 和 macOS 主机端已以 AGPL-3.0 开源（见下文）。
 </details>
 
 ## SlashVibe
@@ -34,19 +34,51 @@ Its display keeps every agent session in view, a joystick flicks between them, a
 <br><br>
 I lead the embedded team and own the device side of the product:
 <ul>
-<li>Device firmware</li>
-<li>On-device display UI</li>
-<li>Device–host protocol</li>
+<li>Screen firmware (ESP32-P4, LVGL)</li>
+<li>Device–host protocol and the app's device layer</li>
+<li>Board revisions for the screen and controller</li>
 </ul>
 <a href="https://slashvibe.ai/"><img src="https://img.shields.io/badge/Website-slashvibe.ai-2F81F7?style=flat-square" alt="Website" /></a>
 <a href="https://www.kickstarter.com/projects/loda/slashvibe"><img src="https://img.shields.io/badge/Kickstarter-campaign-05CE78?style=flat-square&logo=kickstarter&logoColor=white" alt="Kickstarter" /></a>
+<a href="https://github.com/SlashVibeTeam"><img src="https://img.shields.io/badge/GitHub-SlashVibeTeam-181717?style=flat-square&logo=github&logoColor=white" alt="SlashVibeTeam on GitHub" /></a>
 </td>
 </tr>
 </table>
 
-> [!NOTE]
-> The product code is closed-source. Reusable components may be open-sourced later and will be listed here.
-> 产品代码暂不开源，后续拆出的通用组件会在这里列出。
+### Open source
+
+The screen firmware and the macOS app are open source under AGPL-3.0.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/SlashVibeTeam/SlashVibe_Screen"><b>SlashVibe_Screen</b></a>
+<br><sub>C · ESP32-P4 · firmware SDK</sub>
+<br><br>
+Firmware SDK for the SlashVibe screen: board support, LVGL 9 UI runtime, USB host link, microphone and input services, OTA and a factory Recovery image. Apps plug in through a small C interface; the controller and receiver protocols are implemented and documented here.
+<br><br>
+<b>My part:</b> the device–host link (HostLink over USB CDC), input and settings services, the firmware update path, and LVGL rendering performance on the P4.
+<br><br>
+<img src="https://img.shields.io/github/stars/SlashVibeTeam/SlashVibe_Screen?style=flat-square&color=F1C40F" alt="Stars" />
+<img src="https://img.shields.io/badge/ESP--IDF_5.5-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP-IDF 5.5" />
+<img src="https://img.shields.io/badge/LVGL_9-343839?style=flat-square" alt="LVGL 9" />
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/SlashVibeTeam/SlashVibe_APP"><b>SlashVibe_APP</b></a>
+<br><sub>Swift · macOS companion app</sub>
+<br><br>
+Talks to the device over USB, turns voice into text, shows Claude Code / Codex sessions on the screen and runs plugins. Includes a simulated device that renders the real firmware UI on the Mac.
+<br><br>
+<b>My part:</b> the device layer — USB and wireless links to the screen and controller, screen OTA, screen projection, and Codex session, approval and quota tracking.
+<br><br>
+<img src="https://img.shields.io/github/stars/SlashVibeTeam/SlashVibe_APP?style=flat-square&color=F1C40F" alt="Stars" />
+<img src="https://img.shields.io/badge/Swift_6-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 6" />
+<img src="https://img.shields.io/badge/macOS_13+-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 13+" />
+</td>
+</tr>
+</table>
+
+<sub>The controller and receiver firmware run on a wireless audio chip whose SDK cannot be redistributed, so they ship as prebuilt packages; their protocol is public in SlashVibe_Screen. Also from the team: <a href="https://github.com/SlashVibeTeam/chibi-avatar">chibi-avatar</a>, an agent skill that draws chibi desk avatars.</sub>
 
 ## Selected projects
 
@@ -112,6 +144,10 @@ LAN peer-to-peer messenger for Windows and RK3566, with NSFW image detection and
 <td><a href="https://github.com/Triwalt/codex-provider-sync-mac"><b>codex-provider-sync-mac</b></a><br><sub>Swift · macOS</sub></td>
 <td>Small macOS utility that restores Codex history hidden after switching <code>model_provider</code></td>
 </tr>
+<tr>
+<td><a href="https://github.com/Triwalt/modernshot"><b>modernshot</b></a><br><sub>LaTeX · course notes</sub></td>
+<td>Open-book handbook for a modern optics course (Fourier optics and visual optics), laid out for black-and-white printing</td>
+</tr>
 </table>
 </details>
 
@@ -121,6 +157,7 @@ LAN peer-to-peer messenger for Windows and RK3566, with NSFW image detection and
 | --- | --- | --- |
 | <img src="https://github.com/lvgl.png?size=40" width="20" align="center" /> [lvgl/lvgl](https://github.com/lvgl/lvgl) | [Skip fully transparent ARGB8888 additive blends onto RGB565](https://github.com/lvgl/lvgl/pull/10309) | ![Open](https://img.shields.io/badge/open-2F81F7?style=flat-square) |
 | <img src="https://github.com/espressif.png?size=40" width="20" align="center" /> [espressif/esp-iot-solution](https://github.com/espressif/esp-iot-solution) | [Add init control flags to the ST7701 MIPI LCD driver](https://github.com/espressif/esp-iot-solution/pull/743) | ![Open](https://img.shields.io/badge/open-2F81F7?style=flat-square) |
+| <img src="https://github.com/vllm-project.png?size=40" width="20" align="center" /> [vllm-project/vllm](https://github.com/vllm-project/vllm) | [Add a DP2 + EP serve end-to-end test with a warm KV-block check](https://github.com/vllm-project/vllm/pull/72209) | ![Open](https://img.shields.io/badge/open-2F81F7?style=flat-square) |
 | <img src="https://github.com/espressif.png?size=40" width="20" align="center" /> [espressif/esp-idf](https://github.com/espressif/esp-idf) | Reported two PPA scale-rotate-mirror bugs and tested fixes on hardware ([#18768](https://github.com/espressif/esp-idf/pull/18768), [#18780](https://github.com/espressif/esp-idf/pull/18780)) | ![Fixed](https://img.shields.io/badge/fixed_upstream-8957E5?style=flat-square) |
 
 <sub>Also contributed exam recaps to SYSU SEIT course repositories: [SYSU_SEIT_Exam](https://github.com/baceoog/SYSU_SEIT_Exam) · [SEITNoteBook](https://github.com/gear0803/SEITNoteBook)</sub>
